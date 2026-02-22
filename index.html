@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Клетъчни органели - Интерактивен работен лист</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* CORE VARIABLES */
+        :root {
+            --bg-color: #f0fdf4;
+            --text-dark: #1e293b;
+            --text-light: #475569;
+            --accent-green: #22c55e;
+            --accent-green-dark: #15803d;
+            
+            /* Pastel Colors */
+            --pastel-pink: #fce7f3;
+            --pastel-purple: #f3e8ff;
+            --pastel-blue: #e0f2fe;
+            --pastel-orange: #ffedd5;
+            --pastel-yellow: #fef08a;
+            --pastel-lime: #ecfccb;
+            
+            --border-radius: 30px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: radial-gradient(circle at top right, #dcfce7 0%, transparent 40%), 
+                              radial-gradient(circle at bottom left, #e0f2fe 0%, transparent 40%);
+            margin: 0;
+            padding: 40px 20px;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* LAYOUT */
+        .worksheet-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 40px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 768px) {
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+
+        /* COLORS */
+        .bg-pink { background-color: var(--pastel-pink); }
+        .bg-purple { background-color: var(--pastel-purple); }
+        .bg-blue { background-color: var(--pastel-blue); }
+        .bg-orange { background-color: var(--pastel-orange); }
+        .bg-lime { background-color: var(--pastel-lime); }
+        .bg-yellow { background-color: var(--pastel-yellow); }
+
+        /* TYPOGRAPHY */
+        h1, h2, h3, h4 {
+            font-family: 'Comfortaa', cursive;
+            margin-top: 0;
+        }
+        
+        h1 { font-size: 50px; color: var(--accent-green-dark); text-align: center; margin-bottom: 10px; }
+        .subtitle { text-align: center; font-size: 20px; color: var(--text-light); margin-bottom: 30px; font-weight: 700; }
+        
+        .section-title {
+            font-size: 36px;
+            color: var(--accent-green-dark);
+            border-bottom: 4px solid var(--accent-green);
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            display: inline-block;
+        }
+
+        h3 { font-size: 26px; color: var(--text-dark); margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        h4 { font-size: 20px; color: var(--text-dark); margin-bottom: 15px; }
+        
+        p, li { font-size: 18px; font-weight: 600; color: var(--text-light); }
+        ul { padding-left: 20px; }
+        li { margin-bottom: 8px; }
+
+        /* MEDIA CONTAINERS (IFRAMES) */
+        .media-card {
+            padding: 30px;
+            border-radius: var(--border-radius);
+            border: 4px solid rgba(255,255,255,0.5);
+        }
+        
+        .iframe-container-16-9 {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background-color: #f8fafc;
+        }
+        
+        .iframe-container-16-9 iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .iframe-container-tall {
+            width: 100%;
+            height: 600px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .iframe-container-tall iframe { width: 100%; height: 100%; border: none; }
+
+        .audio-container {
+            width: 100%;
+            height: 150px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .audio-container iframe { width: 100%; height: 100%; border: none; }
+
+        /* ICONS */
+        .icon-box {
+            font-size: 30px;
+            color: var(--accent-green-dark);
+            background: rgba(255,255,255,0.6);
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 15px;
+        }
+
+        /* TASKS & INTERACTIVITY */
+        textarea.task-input {
+            width: 100%;
+            height: 100px;
+            border: 3px solid #ffffff;
+            border-radius: 20px;
+            padding: 15px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.2s;
+            background: rgba(255,255,255,0.8);
+            color: var(--text-dark);
+        }
+        textarea.task-input:focus { border-color: var(--accent-green); background: #ffffff; }
+
+        .btn-hint {
+            background: none;
+            border: none;
+            color: #3b82f6;
+            font-weight: 800;
+            cursor: pointer;
+            padding: 10px 0 0 0;
+            font-size: 16px;
+            font-family: 'Nunito', sans-serif;
+            text-align: left;
+            transition: color 0.2s;
+        }
+        .btn-hint:hover { color: #1d4ed8; text-decoration: underline; }
+        
+        .hint-box {
+            background-color: rgba(255,255,255,0.9);
+            border-left: 5px solid #3b82f6;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 0 15px 15px 0;
+            font-size: 15px;
+            color: #1e3a8a;
+            display: none;
+        }
+
+        /* QUIZ */
+        .quiz-tile { background-color: #f8fafc; border: 3px solid #f1f5f9; }
+        .quiz-options { display: flex; flex-direction: column; gap: 10px; }
+        .quiz-option {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            background-color: #ffffff;
+            border: 2px solid #e2e8f0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 700;
+            font-size: 16px;
+        }
+        .quiz-option:hover { background-color: #f1f5f9; border-color: #cbd5e1; }
+        .quiz-option input[type="radio"] { transform: scale(1.5); accent-color: var(--accent-green); cursor: pointer;}
+        
+        .quiz-option.correct { background-color: #dcfce7; border-color: #22c55e; color: #15803d; }
+        .quiz-option.wrong { background-color: #fee2e2; border-color: #ef4444; color: #b91c1c; }
+
+        .btn-check {
+            background-color: var(--accent-green-dark);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(21, 128, 61, 0.3);
+            display: block;
+            margin: 40px auto;
+        }
+        .btn-check:hover { transform: translateY(-3px); box-shadow: 0 15px 25px rgba(21, 128, 61, 0.4); background-color: #16a34a;}
+        
+        #score-display {
+            font-size: 30px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 700;
+            text-align: center;
+            padding: 30px;
+            border-radius: 30px;
+            display: none;
+            margin-top: 20px;
+        }
+        .score-good { background-color: #dcfce7; color: #15803d; border: 4px solid #22c55e; }
+        .score-bad { background-color: #fee2e2; color: #b91c1c; border: 4px solid #ef4444; }
+
+    </style>
+</head>
+<body>
+
+<div class="worksheet-container">
+
+    <!-- HEADER -->
+    <header class="card" style="text-align: center; padding: 60px 20px;">
+        <div style="font-size: 60px; margin-bottom: 10px;">🌿</div>
+        <h1>Клетъчни органели</h1>
+        <div class="subtitle">Интерактивен работен лист по Биология</div>
+        <div style="background-color: var(--pastel-lime); padding: 15px 30px; border-radius: 30px; display: inline-block;">
+            <p style="color: var(--accent-green-dark); margin: 0;">В еукариотните клетки процесите са съвършено разделени благодарение на мембранните органели.</p>
+        </div>
+    </header>
+
+    <!-- MULTIMEDIA SECTION -->
+    <section>
+        <h2 class="section-title">🎬 Мултимедийни материали</h2>
+        <div class="grid-2">
+            <!-- Video -->
+            <div class="media-card bg-blue">
+                <h3><div class="icon-box"><i class="fa-solid fa-play"></i></div> Видео урок</h3>
+                <p style="margin-bottom: 15px; font-size: 16px;">Въведение в клетката и нейните органели.</p>
+                <div class="iframe-container-16-9">
+                    <iframe src="https://drive.google.com/file/d/1UqAoHoMT4ArQXhT1QLjcrji96kpSfISu/preview" allow="autoplay" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Presentation -->
+            <div class="media-card bg-yellow">
+                <h3><div class="icon-box"><i class="fa-solid fa-chalkboard"></i></div> Презентация</h3>
+                <p style="margin-bottom: 15px; font-size: 16px;">Детайлни схеми и структури от урока.</p>
+                <div class="iframe-container-16-9">
+                    <iframe src="https://drive.google.com/file/d/1UggymAfqFgZNQolOJbB-o08_iIEVbSW8/preview" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid-2" style="margin-top: 30px;">
+            <!-- Infographic -->
+            <div class="media-card bg-pink">
+                <h3><div class="icon-box"><i class="fa-solid fa-image"></i></div> Инфографика</h3>
+                <p style="margin-bottom: 15px; font-size: 16px;">Визуално обобщение за бързо запомняне.</p>
+                <div class="iframe-container-tall">
+                    <iframe src="https://drive.google.com/file/d/1LksuTcIOrexaNqBiYq2Pp9rCZuJ80RhV/preview" allowfullscreen></iframe>
+                </div>
+            </div>
+
+            <!-- Audio & Intro -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+                <div class="media-card bg-purple" style="flex-grow: 1;">
+                    <h3><div class="icon-box"><i class="fa-solid fa-headphones"></i></div> Аудио материал</h3>
+                    <p style="margin-bottom: 15px; font-size: 16px;">Чуйте аудио въведението към днешния урок.</p>
+                    <div class="audio-container">
+                        <iframe src="https://drive.google.com/file/d/1Ev6zkUEVBJV7HBr1jgxHmiZbqF4R0IId/preview" allow="autoplay"></iframe>
+                    </div>
+                </div>
+                
+                <div class="card bg-lime" style="flex-grow: 1; display: flex; align-items: center; justify-content: center; text-align: center;">
+                    <p style="font-size: 22px; color: var(--accent-green-dark); font-family: 'Comfortaa', cursive;">
+                        "Изучаването на клетката е ключът към разбирането на самия живот."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- THEORY SECTION -->
+    <section>
+        <h2 class="section-title">📖 Теоретична част</h2>
+        
+        <div class="grid-2">
+            <!-- Едномембранни -->
+            <div class="card bg-orange">
+                <h3 style="color: #c2410c;"><i class="fa-solid fa-circle-notch"></i> Едномембранни органели</h3>
+                <ul>
+                    <li><strong>Ендоплазмена мрежа (ЕПМ):</strong>
+                        <ul>
+                            <li><em>Зърнеста:</em> Има рибозоми; синтезира и транспортира белтъци.</li>
+                            <li><em>Гладка:</em> Без рибозоми; синтезира мазнини, обменя въглехидрати, обезврежда лекарства.</li>
+                        </ul>
+                    </li>
+                    <li style="margin-top: 15px;"><strong>Апарат на Голджи:</strong> Събира, преработва и пакетира вещества (предимно белтъци). Участва в екзоцитозата.</li>
+                    <li style="margin-top: 15px;"><strong>Лизозоми:</strong> Мембранни мехурчета с ензими за вътреклетъчно смилане.</li>
+                    <li style="margin-top: 15px;"><strong>Пероксизоми:</strong> Извършват окислителни реакции.</li>
+                    <li style="margin-top: 15px;"><strong>Вакуоли:</strong> Растителни (съдържат вода и соли) и Животински (временни).</li>
+                </ul>
+            </div>
+
+            <!-- Двумембранни -->
+            <div class="card bg-blue">
+                <h3 style="color: #0369a1;"><i class="fa-solid fa-circle-dot"></i> Двумембранни органели</h3>
+                <ul>
+                    <li><strong>Клетъчно ядро:</strong> Контролира процесите, съхранява наследствената информация (ДНК в хроматина). Има двойна обвивка с пори, ядрен сок и ядърце (синтезира рибозоми).</li>
+                    <li style="margin-top: 15px;"><strong>Митохондрии:</strong> "Енергоцентрали". Външна гладка и вътрешна нагъната мембрана (кристи). В матрикса се отделя енергия. Имат собствени ДНК и рибозоми.</li>
+                    <li style="margin-top: 15px;"><strong>Пластиди (в растенията):</strong>
+                        <ul>
+                            <li><em>Хлоропласти:</em> Зелени (хлорофил), извършват фотосинтеза (грани).</li>
+                            <li><em>Хромопласти:</em> Жълто-оранжеви.</li>
+                            <li><em>Левкопласти:</em> Безцветни, натрупват резерви (скорбяла).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASKS SECTION -->
+    <section>
+        <h2 class="section-title">✍️ Въпроси и задачи</h2>
+        <div class="card">
+            <h3 style="margin-bottom: 25px;">1. Сравнете по устройство и функция:</h3>
+            
+            <div class="grid-2">
+                <div class="card bg-pink" style="padding: 25px;">
+                    <h4>а) Зърнеста и гладка ЕПМ</h4>
+                    <textarea class="task-input" placeholder="Вашият отговор тук..."></textarea>
+                    <button type="button" class="btn-hint" onclick="toggleHint('hint1')">💡 Покажи подсказка</button>
+                    <div id="hint1" class="hint-box">Помислете какво се намира по повърхността на едната мрежа (рибозоми) и как това определя функцията ѝ (синтез на белтъци), спрямо другата (мазнини).</div>
+                </div>
+
+                <div class="card bg-lime" style="padding: 25px;">
+                    <h4>б) Растителна и животинска вакуола</h4>
+                    <textarea class="task-input" placeholder="Вашият отговор тук..."></textarea>
+                    <button type="button" class="btn-hint" onclick="toggleHint('hint2')">💡 Покажи подсказка</button>
+                    <div id="hint2" class="hint-box">Коя от двете е постоянна структура и коя - временна? Коя съхранява клетъчен сок?</div>
+                </div>
+
+                <div class="card bg-purple" style="padding: 25px;">
+                    <h4>в) Митохондрии и хлоропласти</h4>
+                    <textarea class="task-input" placeholder="Вашият отговор тук..."></textarea>
+                    <button type="button" class="btn-hint" onclick="toggleHint('hint3')">💡 Покажи подсказка</button>
+                    <div id="hint3" class="hint-box">Разликата е във вътрешната структура (кристи срещу грани) и процесите (отделяне на енергия срещу фотосинтеза).</div>
+                </div>
+                
+                <div class="card bg-yellow" style="padding: 25px;">
+                    <h4>2. Експеримент с ядро</h4>
+                    <p style="font-size: 15px; font-style: italic; margin-bottom: 10px;">"При премахване на ядрото клетката загива. Ако се присади ядро от друга клетка, тя синтезира белтъци, характерни за донора." Изводи?</p>
+                    <textarea class="task-input" placeholder="Вашият извод тук..."></textarea>
+                    <button type="button" class="btn-hint" onclick="toggleHint('hint4')">💡 Покажи подсказка</button>
+                    <div id="hint4" class="hint-box">Щом синтезира белтъци по "рецепта" на новото ядро, то носи... (наследствената информация).</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section>
+        <h2 class="section-title">✅ Тест за проверка на знанията</h2>
+        <div class="card quiz-tile">
+            <div class="grid-2">
+                <!-- Q1 -->
+                <div>
+                    <h4>1. Кой органел притежава рибозоми по повърхността си?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q1" value="a"> Гладка ендоплазмена мрежа</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="b"> Зърнеста ендоплазмена мрежа</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="c"> Комплекс на Голджи</label>
+                        <label class="quiz-option"><input type="radio" name="q1" value="d"> Лизозоми</label>
+                    </div>
+                </div>
+
+                <!-- Q2 -->
+                <div>
+                    <h4>2. Основната функция на лизозомите е:</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q2" value="a"> Синтез на белтъци</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="b"> Производство на енергия</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="c"> Фотосинтеза</label>
+                        <label class="quiz-option"><input type="radio" name="q2" value="d"> Вътреклетъчно смилане</label>
+                    </div>
+                </div>
+
+                <!-- Q3 -->
+                <div>
+                    <h4>3. Кой от изброените органели е двумембранен?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q3" value="a"> Пероксизома</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="b"> Вакуола</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="c"> Митохондрий</label>
+                        <label class="quiz-option"><input type="radio" name="q3" value="d"> Апарат на Голджи</label>
+                    </div>
+                </div>
+
+                <!-- Q4 -->
+                <div>
+                    <h4>4. Къде се синтезират рибозомните субединици?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q4" value="a"> В ядърцето</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="b"> В хроматина</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="c"> В ядрения сок</label>
+                        <label class="quiz-option"><input type="radio" name="q4" value="d"> По ядрените пори</label>
+                    </div>
+                </div>
+
+                <!-- Q5 -->
+                <div>
+                    <h4>5. Вътрешната нагъната мембрана на митохондриите образува:</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q5" value="a"> Грани</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="b"> Кристи</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="c"> Матрикс</label>
+                        <label class="quiz-option"><input type="radio" name="q5" value="d"> Тилакоиди</label>
+                    </div>
+                </div>
+
+                <!-- Q6 -->
+                <div>
+                    <h4>6. Къде се съдържа хлорофилът?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q6" value="a"> В левкопластите</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="b"> В хромопластите</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="c"> В хлоропластите</label>
+                        <label class="quiz-option"><input type="radio" name="q6" value="d"> Във вакуолата</label>
+                    </div>
+                </div>
+
+                <!-- Q7 -->
+                <div>
+                    <h4>7. Кои органели обезвреждат водороден пероксид?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q7" value="a"> Пероксизоми</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="b"> Лизозоми</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="c"> Голджи апарат</label>
+                        <label class="quiz-option"><input type="radio" name="q7" value="d"> Рибозоми</label>
+                    </div>
+                </div>
+
+                <!-- Q8 -->
+                <div>
+                    <h4>8. Какво става с веществата в Комплекса на Голджи?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q8" value="a"> Разграждат се до вода</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="b"> Превръщат се в енергия</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="c"> Използват се за ДНК</label>
+                        <label class="quiz-option"><input type="radio" name="q8" value="d"> Пакетират се и се транспортират</label>
+                    </div>
+                </div>
+
+                <!-- Q9 -->
+                <div>
+                    <h4>9. Каква е ролята на левкопластите?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q9" value="a"> Придават цвят на цветовете</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="b"> Натрупват резервни вещества</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="c"> Извършват фотосинтеза</label>
+                        <label class="quiz-option"><input type="radio" name="q9" value="d"> Вътреклетъчно смилане</label>
+                    </div>
+                </div>
+
+                <!-- Q10 -->
+                <div>
+                    <h4>10. Какво доказва експериментът с присаждане на ядро?</h4>
+                    <div class="quiz-options">
+                        <label class="quiz-option"><input type="radio" name="q10" value="a"> Клетката живее без ядро</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="b"> Ядрото произвежда енергия</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="c"> Ядрото носи наследствена информация</label>
+                        <label class="quiz-option"><input type="radio" name="q10" value="d"> Мембраните са по-важни от ядрото</label>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="btn-check" onclick="checkQuiz()">Провери резултата</button>
+            <div id="score-display"></div>
+        </div>
+    </section>
+
+    <!-- CHATGPT LINK SECTION -->
+    <section>
+        <div class="card bg-purple" style="text-align: center; margin-top: 10px; margin-bottom: 30px;">
+            <h2 style="font-size: 32px; color: var(--accent-green-dark); margin-bottom: 15px; font-family: 'Comfortaa', cursive;">
+                <i class="fa-solid fa-robot"></i> AI Асистент
+            </h2>
+            <p style="margin-bottom: 20px; font-size: 18px; color: var(--text-light);">
+                Продължете разговора с ChatGPT:
+            </p>
+            <a href="https://chatgpt.com/share/699b60d4-8a88-8010-8a81-7282fd31dc2a" target="_blank" class="btn-check" style="display: inline-block; margin: 20px auto 0; text-decoration: none; font-size: 20px; padding: 15px 40px;">
+                <i class="fa-solid fa-arrow-up-right-from-square" style="margin-right: 8px;"></i> Вижте разговора в ChatGPT
+            </a>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    function toggleHint(id) {
+        const el = document.getElementById(id);
+        if (el.style.display === 'block') {
+            el.style.display = 'none';
+        } else {
+            el.style.display = 'block';
+        }
+    }
+
+    function checkQuiz() {
+        let score = 0;
+        const answers = { q1: 'b', q2: 'd', q3: 'c', q4: 'a', q5: 'b', q6: 'c', q7: 'a', q8: 'd', q9: 'b', q10: 'c' };
+        
+        for(let i=1; i<=10; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            
+            // Remove previous classes
+            const allOptions = document.querySelectorAll(`input[name="q${i}"]`);
+            allOptions.forEach(opt => opt.parentElement.classList.remove('correct', 'wrong'));
+            
+            if(selected && selected.value === answers[`q${i}`]) {
+                score++;
+                selected.parentElement.classList.add('correct');
+            } else if(selected) {
+                selected.parentElement.classList.add('wrong');
+                // Highlight correct one
+                allOptions.forEach(opt => {
+                    if(opt.value === answers[`q${i}`]) opt.parentElement.classList.add('correct');
+                });
+            } else {
+                // Highlight correct one if missed
+                allOptions.forEach(opt => {
+                    if(opt.value === answers[`q${i}`]) opt.parentElement.classList.add('correct');
+                });
+            }
+        }
+        
+        const display = document.getElementById('score-display');
+        display.style.display = 'block';
+        display.innerHTML = `Вашият резултат е:<br><strong>${score} от 10</strong> верни отговора!`;
+        
+        if(score >= 8) {
+            display.className = 'score-good';
+        } else {
+            display.className = 'score-bad';
+        }
+
+        // Плъзване към резултата
+        display.scrollIntoView({ behavior: 'smooth', block: 'end' });
+    }
+</script>
+
+</body>
+</html>
+```
